@@ -6,6 +6,6 @@ let
 in
 {
   config = mkIf javascript {
-    home.packages = [ pkgs.nodejs ];
+    home.packages = [ pkgs.nodejs pkgs.pnpm ];
   };
 }
