@@ -52,6 +52,12 @@ jobs:
           nix build .#homeConfigurations.alpenglow.activationPackage --print-build-logs
           nix build .#homeConfigurations.gizmo-coder.activationPackage --print-build-logs
 
+      - name: Evaluate NixOS configurations
+        run: |
+          # Evaluation only: building would compile the unfree NVIDIA driver, which isn't in
+          # the public binary cache.
+          nix eval .#nixosConfigurations.gizmonix.config.system.build.toplevel.drvPath
+
       - name: Push to Attic cache
         run: |
           # Push all built derivations to the cache

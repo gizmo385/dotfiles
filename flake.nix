@@ -86,6 +86,16 @@
       };
     in
     {
+      # NixOS system configurations
+      # Available through 'sudo nixos-rebuild switch --flake .#your-hostname'
+      nixosConfigurations = {
+        # Linux gaming desktop (dual-boots with Windows)
+        "gizmonix" = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs outputs; };
+          modules = [ ./hosts/gizmonix/configuration.nix ];
+        };
+      };
+
       # Standalone home-manager configuration entrypoint
       # Available through 'home-manager --flake .#your-hostname'
       homeConfigurations = {
