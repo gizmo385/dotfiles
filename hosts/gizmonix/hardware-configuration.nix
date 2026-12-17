@@ -4,9 +4,9 @@
 # evaluated before NixOS is installed. During installation, compare it against the generated
 # /mnt/etc/nixos/hardware-configuration.nix and replace this file if they differ.
 #
-# Filesystems are referenced by label; the install guide (./INSTALL.md) creates partitions with
-# these labels. The EFI partition is the existing Windows one (FAT serial 66EF-214B), which must
-# never be formatted.
+# Filesystems are referenced by label (`nixos` for /, `nixboot` for /boot), which must be set on
+# the partitions at install time. The EFI partition is the existing Windows one (FAT serial
+# 66EF-214B), which must never be formatted.
 {
   lib,
   modulesPath,

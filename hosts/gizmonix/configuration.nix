@@ -14,6 +14,11 @@
   # The EFI system partition is the 100MB one Windows created, which is too small to hold a
   # kernel + initrd per generation. GRUB keeps those on a separate /boot partition and only
   # puts its own small EFI binary on the shared ESP (mounted at /boot/efi).
+  #
+  # Which OS starts by default is set in the BIOS boot order (Windows Boot Manager first; NixOS is
+  # picked with F8 at the ASUS logo). grub-install moves its "NixOS-boot" entry to the front when
+  # GRUB is (re)installed -- at install time and on the rare GRUB package update -- so re-check
+  # the BIOS order after those.
   boot.loader = {
     efi = {
       canTouchEfiVariables = true;
