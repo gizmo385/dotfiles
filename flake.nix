@@ -31,6 +31,13 @@
       inputs.flake-parts.follows = "flake-parts";
     };
 
+    # Rust toolchains from the official releases, so cargo can also build for
+    # targets nixpkgs' rustc lacks (such as iOS). See modules/languages/rust.nix.
+    fenix = {
+      url = "github:nix-community/fenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # agent-mux — terminal multiplexer for Claude Code sessions. Pinned via
     # this flake's lockfile, so the upstream `latest` release tag being mutable
     # doesn't affect us; `nix flake update agent-mux` to pull a new commit.

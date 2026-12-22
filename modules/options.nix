@@ -138,6 +138,16 @@ in
           description = "Enable the cargo build tool for Rust";
         };
 
+        targets = mkOption {
+          type = types.listOf types.str;
+          default = [ ];
+          example = [ "aarch64-apple-ios" ];
+          description = ''
+            Extra targets cargo can build for, besides this machine. When set,
+            the toolchain comes from fenix's stable release, not nixpkgs.
+          '';
+        };
+
         lsp = mkOption {
           type = types.bool;
           default = false;
