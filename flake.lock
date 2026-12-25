@@ -1,28 +1,5 @@
 {
   "nodes": {
-    "agent-mux": {
-      "inputs": {
-        "flake-utils": [
-          "flake-utils"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1791102969,
-        "narHash": "sha256-z066wYf14W6pl9vEQ6FZOvf3EKs1BthBuo6cQE6ps3g=",
-        "owner": "gizmo385",
-        "repo": "mux",
-        "rev": "02668d45e8aae6f3adc4663c5fa820d909d1f116",
-        "type": "github"
-      },
-      "original": {
-        "owner": "gizmo385",
-        "repo": "mux",
-        "type": "github"
-      }
-    },
     "fenix": {
       "inputs": {
         "nixpkgs": [
@@ -230,7 +207,6 @@
     },
     "root": {
       "inputs": {
-        "agent-mux": "agent-mux",
         "fenix": "fenix",
         "flake-parts": "flake-parts",
         "flake-utils": "flake-utils",

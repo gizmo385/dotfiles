@@ -5,11 +5,6 @@
 
 let
   inherit (lib) mkOption types;
-
-  soundFiles = lib.attrNames (
-    lib.filterAttrs (_: t: t == "regular") (builtins.readDir ../assets/sounds)
-  );
-  soundNames = map (f: lib.removeSuffix ".wav" (lib.removeSuffix ".mp3" f)) soundFiles;
 in
 {
   options.gizmo = {
@@ -36,20 +31,10 @@ in
         default = true;
         description = "Setup Claude and AI tooling configs";
       };
-      mux = mkOption {
-        type = types.bool;
-        default = true;
-        description = "Setup my custom agent-mux tool";
-      };
       telemetry = mkOption {
         type = types.bool;
         default = false;
         description = "Send Claude Code telemetry to my self-hosted SigNoz (needs the tailnet)";
-      };
-      muxChime = mkOption {
-        type = types.enum soundNames;
-        default = "airplane-chime";
-        description = "Which notification sound (from assets/sounds/) agent-mux should play";
       };
     };
 
