@@ -6,6 +6,7 @@
       enable = true;
       settings = {
         fetchAll = false;
+        update.method = "never";
         git = {
           path = "${pkgs.git}/bin/git";
           diffRenderers = [{
